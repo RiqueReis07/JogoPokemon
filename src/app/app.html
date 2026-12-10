@@ -1,0 +1,57 @@
+<header>
+  <div>Score: {{ score }} / Recorde: {{ highScore }}</div>
+  <h1>Qual Pokémon tem maior {{ currentStat }}?</h1>
+</header>
+
+<main>
+  @if (gameState !== 'loading' && pokemonA && pokemonB) {
+    <!-- Card A -->
+    <div class="pokemon-card" (click)="guessChoice('A')">
+      <img [src]="pokemonA.image" [alt]="pokemonA.name" />
+      <p>{{ pokemonA.name }}</p>
+
+      @for (type of pokemonA.types; track type) {
+        <span>{{ type }}</span>
+      }
+
+      @if (gameState === 'revealed') {
+        <strong>{{ pokemonA[currentStat] }}</strong>
+      } @else {
+        <strong>???</strong>
+      }
+    </div>
+
+    <!-- Card B -->
+    <div class="pokemon-card" (click)="guessChoice('B')">
+      <img [src]="pokemonB.image" [alt]="pokemonB.name" />
+      <p>{{ pokemonB.name }}</p>
+
+      @for (type of pokemonB.types; track type) {
+        <span>{{ type }}</span>
+      }
+
+      @if (gameState === 'revealed') {
+        <strong>{{ pokemonB[currentStat] }}</strong>
+      } @else {
+        <strong>???</strong>
+      }
+    </div>
+
+    <!-- Resultado e Botão (só aparecem após o palpite) -->
+    @if (gameState === 'revealed') {
+      <div class="result">
+        @if (lastResult === 'win') {
+          <p>Você ganhou!</p>
+        } @else if (lastResult === 'lose') {
+          <p>Você perdeu!</p>
+        } @else if (lastResult === 'tie') {
+          <p>Empate!</p>
+        }
+
+        <button (click)="startNewRound()">Próxima Rodada</button>
+      </div>
+    }
+  } @else {
+    <p>Carregando...</p>
+  }
+</main>
