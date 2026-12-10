@@ -1,59 +1,45 @@
-# PokeGame
+# PokéGame — Higher or Lower
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.1.
+Jogo web interativo no estilo *Higher or Lower* desenvolvido com **Angular** e consumindo dados em tempo real da **PokéAPI**.
 
-## Development server
+## Como funciona
 
-To start a local development server, run:
+1. A cada rodada, dois Pokémon aleatórios da 1ª geração (IDs 1 a 151) são sorteados simultaneamente junto com um atributo base (`HP`, `Attack`, `Defense`, `Special Attack`, `Special Defense` ou `Speed`).
+2. Os valores dos atributos ficam ocultos (`???`) e o jogador deve clicar no Pokémon que acredita ter o maior valor naquele atributo.
+3. Ao escolher, os valores são revelados:
+   - **Vitória:** +1 ponto na sequência atual (com persistência automática de recorde via `localStorage`).
+   - **Empate:** mantém a sequência atual.
+   - **Derrota:** zera a pontuação da rodada.
+
+## Tecnologias e Conceitos Aplicados
+
+- **Angular 22** (Standalone Components, `inject()`, e nova sintaxe de templates `@if` / `@for`)
+- **TypeScript** (Interfaces e tipagem estrita para contratos de dados da API)
+- **RxJS** (`forkJoin` para requisições HTTP paralelas e `map` para transformação de dados)
+- **PokéAPI** (Consumo de API REST via `HttpClient`)
+- **Máquina de Estados** (Controle de fluxo da interface entre `loading`, `guessing` e `revealed`)
+
+## Como rodar o projeto localmente
 
 ```bash
+# 1. Clone o repositório
+git clone [https://github.com/RiqueReis07/JogoPokemon.git](https://github.com/RiqueReis07/JogoPokemon.git)
+
+# 2. Acesse a pasta do projeto
+cd JogoPokemon
+
+# 3. Instale as dependências
+npm install
+
+# 4. Inicie o servidor de desenvolvimento
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Acesse `http://localhost:4200/` no navegador.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+<p align="center">
+  <img src="https://media.tenor.com/hMQgeiW1JsYAAAAi/shiny-gengar-ig.gif" width="180" />
+  <img src="https://media.tenor.com/hMQgeiW1JsYAAAAi/shiny-gengar-ig.gif" width="180" />
+  <img src="https://media.tenor.com/hMQgeiW1JsYAAAAi/shiny-gengar-ig.gif" width="180" />
+  <img src="https://media.tenor.com/hMQgeiW1JsYAAAAi/shiny-gengar-ig.gif" width="180" />
+</p>

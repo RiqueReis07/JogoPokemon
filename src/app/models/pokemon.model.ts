@@ -10,7 +10,7 @@ defense: number;
 'special-attack': number;
 'special-defense': number;
 speed: number;
-} //modelo de card que vai pro jogo, com os atributos que vao ser exibidos
+} //modelo de card que vai pro jogo, com os atributos que vao ser exibidos na tela
 export interface PokeApiResponse {
   id: number;
   name: string;
