@@ -2,6 +2,8 @@
 
 Jogo web interativo no estilo *Higher or Lower* desenvolvido com **Angular** e consumindo dados em tempo real da **PokéAPI**.
 
+🔗 **Jogue online agora:** [https://riquereis07.github.io/JogoPokemon/](https://riquereis07.github.io/JogoPokemon/)
+
 ## Como funciona
 
 1. A cada rodada, dois Pokémon aleatórios da 1ª geração (IDs 1 a 151) são sorteados simultaneamente junto com um atributo base (`HP`, `Attack`, `Defense`, `Special Attack`, `Special Defense` ou `Speed`).
@@ -18,6 +20,7 @@ Jogo web interativo no estilo *Higher or Lower* desenvolvido com **Angular** e c
 - **RxJS** (`forkJoin` para requisições HTTP paralelas e `map` para transformação de dados)
 - **PokéAPI** (Consumo de API REST via `HttpClient`)
 - **Máquina de Estados** (Controle de fluxo da interface entre `loading`, `guessing` e `revealed`)
+- **Deploy** (Build de produção e publicação automatizada no GitHub Pages via `angular-cli-ghpages`)
 
 ## Como rodar o projeto localmente
 
